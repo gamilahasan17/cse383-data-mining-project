@@ -1,0 +1,6 @@
+R1: IF worst radius > 20.06 THEN malignant  [train coverage 91, train correct 91, Laplace precision 0.989]
+R2: IF worst concave points > 0.1775 THEN malignant  [train coverage 27, train correct 27, Laplace precision 0.966]
+R3: IF area error > 54.76 AND mean radius > 14.99 THEN malignant  [train coverage 9, train correct 9, Laplace precision 0.909]
+R4: IF worst symmetry > 0.3596 AND radius error > 0.2433 THEN malignant  [train coverage 9, train correct 9, Laplace precision 0.909]
+R5: IF worst area > 909 AND worst fractal dimension > 0.07383 THEN malignant  [train coverage 10, train correct 10, Laplace precision 0.917]
+DEFAULT: benign  [score for malignant 0.080]

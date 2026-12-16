@@ -1,0 +1,4 @@
+method,MCC,Recall (sensitivity),Specificity,Precision,F1,Balanced accuracy,Accuracy,ROC AUC
+Baseline (majority class),0.0 ± 0.0,0.0 ± 0.0,1.0 ± 0.0,0.0 ± 0.0,0.0 ± 0.0,0.5 ± 0.0,0.6264 ± 0.0,0.5 ± 0.0
+"Decision tree (CART, Gini)",0.8387 ± 0.0561,0.8906 ± 0.0612,0.9435 ± 0.0327,0.9069 ± 0.0483,0.8967 ± 0.0371,0.917 ± 0.0305,0.9237 ± 0.0262,0.9258 ± 0.0456
+Ordered rule list (seq. covering),0.8444 ± 0.0503,0.8659 ± 0.0654,0.9628 ± 0.0285,0.936 ± 0.0432,0.8973 ± 0.0357,0.9143 ± 0.0299,0.9266 ± 0.0238,0.9227 ± 0.0325

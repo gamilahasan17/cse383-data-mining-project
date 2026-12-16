@@ -1,0 +1,9 @@
+dataset_row,true,pred,score,worst radius,worst concave points,worst perimeter,mean concave points,worst texture,worst area
+297,malignant,benign,0.0804,13.36,0.0716,85.1,0.03515,23.39,553.6
+385,malignant,benign,0.0804,15.79,0.1359,102.2,0.05271,31.71,758.2
+261,malignant,benign,0.0804,19.85,0.08235,128.2,0.02837,31.47,1218.0
+520,benign,malignant,0.9091,10.57,0.07262,67.84,0.02421,17.84,326.6
+68,benign,malignant,0.9091,10.31,0.175,65.5,0.04375,22.65,324.7
+138,malignant,benign,0.0804,18.55,0.1667,121.4,0.08624,21.43,971.4
+209,benign,malignant,0.9167,17.38,0.1035,113.7,0.03157,15.92,932.7
+154,benign,malignant,0.9091,14.77,0.09722,97.67,0.03483,20.5,677.3

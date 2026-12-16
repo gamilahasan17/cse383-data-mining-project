@@ -1,0 +1,4 @@
+MCC,Recall (sensitivity),Specificity,Precision,F1,Balanced accuracy,Accuracy,ROC AUC,TP,FP,FN,TN,method,threshold,role,params
+0.0,0.0,1.0,0.0,0.0,0.5,0.631578947368421,0.5,0,0,42,72,Baseline (majority class),0.5,context only,{}
+0.8675534786006366,0.9047619047619048,0.9583333333333334,0.926829268292683,0.9156626506024096,0.9315476190476191,0.9385964912280702,0.9565145502645502,38,3,4,69,"Decision tree (CART, Gini)",0.5,context only,"{""max_depth"": 3, ""min_samples_leaf"": 5}"
+0.8492063492063492,0.9047619047619048,0.9444444444444444,0.9047619047619048,0.9047619047619048,0.9246031746031746,0.9298245614035088,0.9477513227513227,38,4,4,68,Ordered rule list (seq. covering),0.5,final (pre-declared operating point; cost-selected t = 0.5),"{""max_conditions"": 2, ""max_rules"": 5}"

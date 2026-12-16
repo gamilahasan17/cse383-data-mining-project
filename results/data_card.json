@@ -1,0 +1,26 @@
+{
+  "name": "Breast Cancer Wisconsin (Diagnostic) - scikit-learn bundled copy of UCI WDBC",
+  "loader": "sklearn.datasets.load_breast_cancer()",
+  "sklearn_version": "1.10.0",
+  "sha256_X_plus_target": "25e2eb7b7a8745b1bde5ba18bc4969983d2e2f403291ecd5bde4a29ef30c3859",
+  "n_rows": 569,
+  "n_features": 30,
+  "n_malignant_pos": 212,
+  "n_benign_neg": 357,
+  "prevalence_malignant": 0.3726,
+  "missing_values": 0,
+  "exact_duplicate_feature_rows": 0,
+  "negative_values": 0,
+  "zero_values_by_feature": {
+    "mean concavity": 13,
+    "mean concave points": 13,
+    "concavity error": 13,
+    "concave points error": 13,
+    "worst concavity": 13,
+    "worst concave points": 13
+  },
+  "n_dev": 455,
+  "n_dev_pos": 170,
+  "n_test": 114,
+  "n_test_pos": 42
+}

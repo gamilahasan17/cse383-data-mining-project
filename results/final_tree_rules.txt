@@ -1,0 +1,19 @@
+|--- worst perimeter <= 105.95
+|   |--- worst concave points <= 0.16
+|   |   |--- worst smoothness <= 0.18
+|   |   |   |--- weights: [257.00, 4.00] class: 0
+|   |   |--- worst smoothness >  0.18
+|   |   |   |--- weights: [3.00, 2.00] class: 0
+|   |--- worst concave points >  0.16
+|   |   |--- weights: [1.00, 8.00] class: 1
+|--- worst perimeter >  105.95
+|   |--- worst texture <= 20.65
+|   |   |--- worst area <= 968.70
+|   |   |   |--- weights: [14.00, 0.00] class: 0
+|   |   |--- worst area >  968.70
+|   |   |   |--- weights: [1.00, 6.00] class: 1
+|   |--- worst texture >  20.65
+|   |   |--- mean concave points <= 0.04
+|   |   |   |--- weights: [8.00, 7.00] class: 0
+|   |   |--- mean concave points >  0.04
+|   |   |   |--- weights: [1.00, 143.00] class: 1

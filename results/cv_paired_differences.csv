@@ -1,0 +1,4 @@
+comparison,mean_diff_MCC,sd_diff,folds_A_better,folds_tied,folds_B_better,n_folds
+"Decision tree (CART, Gini) minus Ordered rule list (seq. covering)",-0.0057,0.0568,21,2,27,50
+"Decision tree (CART, Gini) minus Baseline (majority class)",0.8387,0.0561,50,0,0,50
+Ordered rule list (seq. covering) minus Baseline (majority class),0.8444,0.0503,50,0,0,50

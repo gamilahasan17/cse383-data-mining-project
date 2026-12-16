@@ -1,0 +1,8 @@
+# Python 3.13.x (recorded run: 3.13.18, Linux x86_64)
+scikit-learn==1.10.0
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+matplotlib==3.11.2
+joblib==1.6.0
+threadpoolctl==3.8.0

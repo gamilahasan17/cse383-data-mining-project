@@ -1,0 +1,3 @@
+representation,K,avg_silhouette_in_own_space,cluster_sizes,note,same_assignment_share_raw_vs_z
+raw units (no scaling),2,0.7067,362/93,variance dominated by 'worst area' (72.1% of total variance),0.8484
+"z-score (StandardScaler, fit on development)",2,0.3405,301/154,each feature contributes on a comparable scale,0.8484

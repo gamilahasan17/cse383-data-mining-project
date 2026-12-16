@@ -1,0 +1,4 @@
+cost_ratio,chosen_threshold
+FN:FP = 2:1,0.5
+FN:FP = 5:1,0.5
+FN:FP = 10:1,0.5
