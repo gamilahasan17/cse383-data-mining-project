@@ -178,6 +178,11 @@ def main():
     # ---------------------------------------------- nested CV on development
     cv = nested_cv(Xd, yd, SEED)
     cv.to_csv(OUT / "cv_fold_metrics.csv", index=False)
+    # traceability: the exact validation rows of every outer fold (training rows = rest of development)
+    outer = RepeatedStratifiedKFold(n_splits=OUTER_SPLITS, n_repeats=OUTER_REPEATS, random_state=SEED)
+    pd.DataFrame([{"fold": k, "dataset_row": int(dev_idx[i])}
+                  for k, (_, va) in enumerate(outer.split(Xd, yd)) for i in va]) \
+        .to_csv(OUT / "cv_outer_folds_validation_rows.csv", index=False)
     summ = summarise(cv)
     summ.to_csv(OUT / "cv_summary.csv", index=False)
 
@@ -215,6 +220,11 @@ def main():
     # --------------------------- threshold on out-of-fold DEVELOPMENT scores
     thr_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
     oof = cross_val_predict(make_methods(SEED)[final_name], Xd, yd, cv=thr_cv, method="predict_proba")[:, 1]
+    oof_fold = np.empty(len(yd), dtype=int)
+    for k, (_, va) in enumerate(thr_cv.split(Xd, yd)):
+        oof_fold[va] = k
+    pd.DataFrame({"dataset_row": dev_idx, "threshold_cv_fold": oof_fold, "true_malignant": yd,
+                  "oof_rule_score": np.round(oof, 6)}).to_csv(OUT / "threshold_oof_scores.csv", index=False)
     trows = []
     for t in THRESHOLDS:
         m = metrics_at(yd, oof, t)

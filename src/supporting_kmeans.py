@@ -20,7 +20,10 @@ N_SUBSAMPLES = 20     # 80% sub-samples for data sensitivity
 
 
 def run(Xd, yd, feat, seed, out_dir, fig_dir, plt):
-    Z = StandardScaler().fit_transform(Xd)  # fitted on development rows only
+    scaler = StandardScaler().fit(Xd)  # fitted on development rows only
+    Z = scaler.transform(Xd)
+    pd.DataFrame({"feature": feat, "scaler_mean": scaler.mean_, "scaler_scale": scaler.scale_,
+                  "n_rows_seen": int(scaler.n_samples_seen_)}).to_csv(out_dir / "kmeans_scaler_fit_record.csv", index=False)
 
     # ---- K selection: SSE + Silhouette, best of 10 starts; sizes per K
     rows = []
@@ -59,7 +62,9 @@ def run(Xd, yd, feat, seed, out_dir, fig_dir, plt):
          "cluster_sizes": "/".join(map(str, sorted(np.bincount(km_z.labels_), reverse=True))),
          "note": "each feature contributes on a comparable scale"},
     ])
-    # share of records whose cluster membership agrees between the two representations
+    # share of records whose cluster membership agrees between the two representations.
+    # Cluster numbers are arbitrary, so for K = 2 the labels are aligned by taking the better of the
+    # two possible matchings (identity or swap) before counting agreement.
     agree = max(np.mean(km_raw.labels_ == km_z.labels_), np.mean(km_raw.labels_ != km_z.labels_)) if k_best == 2 else np.nan
     scal["same_assignment_share_raw_vs_z"] = round(agree, 4)
     scal.to_csv(out_dir / "kmeans_scaling_sensitivity.csv", index=False)
