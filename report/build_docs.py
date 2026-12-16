@@ -937,7 +937,8 @@ def build_report(pages):
     D.p("Material AI use is disclosed here, as the project rules require. The team used **Claude (Anthropic), an AI assistant, "
         "through Claude Code**, on 16 December 2026.")
     D.table(["Activity", "Who", "Status"], [
-        ["Dataset and protocol choice within the CSE383 syllabus", "AI-assisted; accepted by the team", "Done"],
+        ["Dataset choice (Breast Cancer Wisconsin, Diagnostic)", "Team, before the AI-assisted session", "Done"],
+        ["Track and evaluation protocol within the CSE383 syllabus", "AI-assisted; accepted by the team", "Done"],
         ["Code: run_all.py, rule_list.py, supporting_kmeans.py, tests, build_docs.py", "AI-written", "Done; reviewed by automated checks"],
         ["Report, evidence matrix, ledger, defence questions", "AI-drafted; revised after external reviews", "Done"],
         ["Execution and automated verification (Appendix D)", "Run in the AI session", "Done"],
