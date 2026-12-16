@@ -632,7 +632,7 @@ def build_report(pages):
         ["Decision supported", "A review-priority flag, not a medical diagnosis; a clinician decides."],
         ["Primary metric", f"Matthews correlation coefficient: it uses all four confusion counts and is not inflated by the "
                            f"{1-card['prevalence_malignant']:.1%} benign majority (Lecture 6)."],
-        ["Cost assumption", "FN cost = 5 × FP cost, with 2:1 and 10:1 sensitivity analyses. This is an **experimental "
+        ["Cost assumption", "A false negative costs 5 times a false positive (FN:FP = 5:1), with 2:1 and 10:1 sensitivity analyses. This is an **experimental "
                             "assumption**, not a clinically established cost estimate (Lecture 9)."],
     ], [1.75, 4.52], bold_first=True)
     D.caption("Table", "Task framing.")
@@ -697,9 +697,9 @@ def build_report(pages):
     D.h1("4. Baseline and taught methods")
     D.table(["Method", "Course source", "Configuration and search grid"], [
         ["Majority-class baseline", "Lecture 1 (baseline before modelling); Lecture 5", "Always predicts benign (DummyClassifier, most_frequent)."],
-        ["CART decision tree (Gini)", "Lecture 4", "max_depth ∈ {1, 2, 3, 4, 5, None}; min_samples_leaf ∈ {1, 5, 10}; random_state 383."],
+        ["CART decision tree (Gini)", "Lecture 4", "max_depth in {1, 2, 3, 4, 5, None}; min_samples_leaf in {1, 5, 10}; random_state 383."],
         ["Ordered rule list (sequential covering)", "Lecture 4: rule-based classifiers, coverage, precision, rule order",
-         "max_rules ∈ {1, 2, 3, 5}; max_conditions ∈ {1, 2, 3}; 9 quantile cuts; minimum coverage 5."],
+         "max_rules in {1, 2, 3, 5}; max_conditions in {1, 2, 3}; 9 quantile cuts; minimum coverage 5."],
     ], [1.7, 2.0, 2.57], bold_first=True)
     D.caption("Table", "Compared methods.")
     D.p("**Ordered rule list (src/rule_list.py).** The classifier implements sequential covering. Each rule describes records "
@@ -722,7 +722,7 @@ def build_report(pages):
     D.caption("Table", "Three evaluation stages and the data each may use.")
     D.table(["Component", "Setting"], [
         ["Locked test", "Stratified 20% hold-out, seed 383, separated before any learning step; indices in results/test_indices.txt."],
-        ["Fair comparison", "Outer RepeatedStratifiedKFold, 5 folds × 10 repeats = 50 folds; the **same** folds for all three "
+        ["Fair comparison", "Outer RepeatedStratifiedKFold, 5 folds x 10 repeats = 50 folds; the **same** folds for all three "
                             "methods (results/cv_outer_folds_validation_rows.csv), so differences are paired (Lecture 8)."],
         ["Tuning", "Inner stratified 3-fold grid search on MCC inside each outer training fold (nested CV)."],
         ["Metrics", "MCC (primary), recall, specificity, precision, F1, balanced accuracy, accuracy, ROC AUC."],
@@ -754,7 +754,7 @@ def build_report(pages):
                        f"{mean.loc[BASE,'Accuracy']:.3f}, yet its MCC and recall are 0.")
     D.figure(FIG / "fig1_cv_mcc_boxplot.png", "MCC on each held-out outer fold (results/cv_fold_metrics.csv).", 5.4)
     D.h2("6.2 Paired comparison and model selection")
-    D.table(["Comparison (A minus B)", "Mean ΔMCC", "SD", "Folds A better / tie / B better"],
+    D.table(["Comparison (A minus B)", "Mean MCC difference", "SD", "Folds A better / tie / B better"],
             [[r.comparison.replace(" (CART, Gini)", "").replace(" (seq. covering)", "").replace(" (majority class)", ""),
               f"{r.mean_diff_MCC:+.4f}", f"{r.sd_diff:.4f}", f"{r.folds_A_better} / {r.folds_tied} / {r.folds_B_better}"]
              for r in paired.itertuples()], [2.87, 1.0, 0.8, 1.6], align_right=(1, 2))
