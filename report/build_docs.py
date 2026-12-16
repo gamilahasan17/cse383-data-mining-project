@@ -253,7 +253,13 @@ class Doc:
                         fill = next((STATUS[k] for k in STATUS if str(v).startswith(k)), fill)
                     if fill:
                         _shade(cell, fill)
-        self.d.add_paragraph().paragraph_format.space_after = Pt(0)
+        # keep the last row, the spacer and the caption that follows on one page (no orphaned captions)
+        for cell in t.rows[-1].cells:
+            for para in cell.paragraphs:
+                para.paragraph_format.keep_with_next = True
+        spacer = self.d.add_paragraph()
+        spacer.paragraph_format.space_after = Pt(0)
+        spacer.paragraph_format.keep_with_next = True
         return t
 
     def kv(self, pairs, widths=(1.7, 4.57), size=9.5):
@@ -452,7 +458,7 @@ def _evidence_rows():
         ["E03", "Inclusion/exclusion checks", "results/data_card.json", "0 missing, 0 duplicates, 0 negatives", v("output"), "No patient ID: independence unverifiable"],
         ["E04", "Material validity risk", "Report §2.4", "Spectrum/selection bias stated", "Verified (report)", "Stated, not quantified"],
         ["E05", "Representation decisions", "Report §3", "Justified per step", "Verified (report)", "–"],
-        ["E06", "No preprocessing/tuning leakage", "tests/check_leakage.py", "verification/leakage_check.txt (7/7 pass)", v("check"), "Historical feature design by data creators"],
+        ["E06", "No preprocessing or tuning leakage", "tests/check_leakage.py", "verification/leakage_check.txt (7/7 pass)", v("check"), "Historical feature design by data creators"],
         ["E07", "Majority-class baseline", "results/cv_summary.csv", f"MCC 0, accuracy {mean.loc[BASE,'Accuracy']:.3f}", v("output"), "–"],
         ["E08", "CART implementation", "src/run_all.py (make_methods)", "scikit-learn DecisionTreeClassifier + grid", v("code"), "–"],
         ["E09", "Ordered rule-list implementation", "src/rule_list.py", "Leakage check 5; rules in final_rule_list.txt", v("check"), "Custom code; TA to confirm it counts as taught"],
@@ -977,7 +983,7 @@ def build_report(pages):
     D.p(f"'Verified' means confirmed in this repository by an automated check, a regenerated output file or code/report "
         f"inspection, at code commit {commit_code}. Every row still needs the team's own confirmation before submission.", size=9.5)
     D.table(["ID", "Requirement / claim", "Artifact (repository path)", "Verification evidence", "Status", "Residual risk"],
-            evidence_rows(), [0.38, 1.12, 1.85, 1.2, 0.7, 1.02], size=7.5, status_col=4)
+            evidence_rows(), [0.38, 1.04, 1.85, 1.3, 0.7, 1.0], size=7.5, status_col=4)
     D.caption("Table", "Claim-to-evidence matrix (same content as the tracker).")
 
     D.h1("Appendix B. Contribution ledger and defence preparation")
@@ -995,7 +1001,6 @@ def build_report(pages):
     D.caption("Table", "Change control. All changes were made after test results had first been seen; none altered the method, "
                        "grid, split, seed or threshold.")
 
-    D.page_break()
     D.h1("Appendix D. Verification outputs")
     D.p("Verbatim outputs of the automated checks (files in verification/).", size=9.5)
     D.p("**tests/check_leakage.py**", size=9.5, after=2, keep=True)
@@ -1041,7 +1046,7 @@ def build_tracker(pages):
     D.p(f"'Verified' = confirmed in the repository by an automated check, regenerated output or inspection at code commit "
         f"{commit_code}. Every row still needs the team's own confirmation.", size=9.5)
     D.table(["ID", "Requirement / claim", "Artifact (repository path)", "Verification evidence", "Status", "Residual risk"],
-            evidence_rows(), [0.38, 1.12, 1.85, 1.2, 0.7, 1.02], size=7.5, status_col=4)
+            evidence_rows(), [0.38, 1.04, 1.85, 1.3, 0.7, 1.0], size=7.5, status_col=4)
     D.caption("Table", "Claim-to-evidence matrix.")
 
     D.h1("Contribution ledger")
