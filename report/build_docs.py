@@ -35,7 +35,7 @@ RES, FIG, VER = ROOT / "results", ROOT / "results" / "figures", ROOT / "verifica
 TEMPLATE = Path(sys.argv[1])
 
 # ----------------------------------------------------------------- identity
-DATE = "16 December 2026"
+DATE = "18 December 2026"
 MEMBERS = [("Gamila Hasan", "242127"), ("Marina Ayman", "246635")]
 REPO = "github.com/gamilahasan17/cse383-data-mining-project"
 TITLE = "Leakage-Safe Supervised Classification of Breast Cancer Diagnostic Records"
@@ -1031,7 +1031,7 @@ def build_tracker(pages):
     D.cover("Course Project — Milestone & Evidence Tracker",
             [("Project track", "Track S – supervised classification"), ("Repository", REPO + " (private)")])
     D.contents(pages)
-    D.p(f"Team working document, updated at every checkpoint. Statuses reflect the evidence on {DATE}.", 9.5,
+    D.p(f"Team working document, updated at every checkpoint. Statuses reflect the evidence on 16 December 2026.", 9.5,
         italic=True, before=12, color=GREY)
 
     D.h1("Team identification")
