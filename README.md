@@ -18,6 +18,10 @@ PY=.venv/bin/python bash tests/check_reproducibility.sh  # two clean runs must g
 .venv/bin/python tests/check_report_numbers.py report/CSE383_Project_Technical_Report.docx
 ```
 On Windows use `.venv\Scripts\python` and run the `.sh` script in Git Bash. Check logs are written to `verification/`.
+
+**Independent re-run by a team member (any OS, no bash needed):** `python tests/member_rerun.py <first-name>`
+re-runs the pipeline and the leakage checks, compares every output with `results/output_hashes.sha256.txt`, and writes
+`verification/rerun_<first-name>.txt`. Commit only that file; discard the other files the run touched.
 No download is needed: the data ships inside scikit-learn (`sklearn.datasets.load_breast_cancer`).
 The SHA-256 of the loaded arrays is recorded in `results/data_card.json` so a changed copy is detectable.
 
