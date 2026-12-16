@@ -201,7 +201,7 @@ def build_report():
     d = fresh("Course Project – Technical Report (Track S)")
     para(d, TITLE, size=13, align=WD_ALIGN_PARAGRAPH.CENTER).runs[0].bold = True
     para(d, f"Team: {MEMBERS[0][0]} ({MEMBERS[0][1]}) · {MEMBERS[1][0]} ({MEMBERS[1][1]})   |   "
-            f"Track S – supervised classification   |   Repository: [TEAM TO FILL: git URL + final commit hash]",
+            f"Track S – supervised classification   |   Repository: github.com/gamilahasan17/cse383-data-mining-project (private)",
          size=9, align=WD_ALIGN_PARAGRAPH.CENTER)
 
     d.add_heading("Summary", 1)
@@ -488,7 +488,7 @@ def build_report():
     table(d, ["Item", "Value"], [
         ["Data identity", f"load_breast_cancer(), scikit-learn {card['sklearn_version']}; SHA-256 {card['sha256_X_plus_target'][:32]}…"],
         ["Code", "src/run_all.py (entry point), src/rule_list.py, src/supporting_kmeans.py; tests/check_leakage.py, "
-                 "tests/check_reproducibility.sh; report/build_docs.py. Commit: [TEAM TO FILL]"],
+                 "tests/check_reproducibility.sh; report/build_docs.py. Repository: github.com/gamilahasan17/cse383-data-mining-project; initial release candidate 8677c60; final commit: [TEAM TO FILL after verification commits]"],
         ["Environment", f"Python {rec['python']}; scikit-learn {rec['scikit-learn']}, numpy {rec['numpy']}, pandas "
                         f"{rec['pandas']}, matplotlib {rec['matplotlib']} (requirements.txt); {rec['platform']}"],
         ["Seeds", "383 for the split, CV, models, threshold CV, bootstrap and K-means; 2026 for the CV-seed sensitivity re-run."],
@@ -560,7 +560,7 @@ def build_tracker():
         ["M3 – W12", "First reproducible pipeline", "src/run_all.py; requirements.txt; run_record.json; cv_summary.csv", "DONE"],
         ["M4 – W13", "Comparative / validation evidence", "cv_paired_differences.csv; sensitivity_cv_seed.csv; threshold files; test_errors_final.csv; kmeans_*.csv", "DONE"],
         ["M5 – W13", "Freeze release candidate", "Report, tracker and code built; clean-run rehearsal passed (output_hashes). "
-                     "Missing: team re-run on own machines, git commit hash, Team ID", "PARTIAL"],
+                     "Repository created (8677c60 pushed). Missing: team re-runs and verification commits, Team ID", "PARTIAL"],
         ["M6 – W14/W15*", "Demo + individual verification", "Defence prep below; the live demo has not happened yet", "OPEN"],
     ], [0.9, 1.5, 3.1, 0.7], status_col=3)
     para(d, "*The tracker lists M6 in W14; the project brief says the demo is in W15. Confirm the date with the TA.", size=8.5, italic=True)
@@ -578,7 +578,7 @@ def build_tracker():
         ["Imbalance-aware metric", "MCC (primary), recall, balanced accuracy in all tables", "Verified", "–"],
         ["Variability reported", "Mean ± SD (50 folds); paired differences; bootstrap CI", "Verified", "Repeated-CV folds are not independent"],
         ["Threshold chosen inside training/validation only", "threshold_curve_dev_oof.csv; fig2", "Verified", "The threshold did not change any decision (coarse scores)"],
-        ["Test set used once, after freezing", "test_metrics.csv; protocol in README", "Partial", "Provable only through process and git history; no git log exists yet"],
+        ["Test set used once, after freezing", "test_metrics.csv; protocol in README", "Partial", "Provable only through process and git history; git history starts at 8677c60, after the protocol was frozen"],
         ["Claim: both methods beat the baseline", "cv_paired_differences.csv: 50/50 folds", "Verified", "–"],
         ["Claim: the final method is better than the other", f"ΔMCC {pd_tr.mean_diff_MCC:+.4f}; ranking flips with seed 2026", "Not supported", "Reported as NOT proved (§8)"],
         ["Final test performance", f"test_bootstrap_ci.csv: MCC {tf.MCC:.3f} [{ci.loc['MCC','ci2.5']:.3f}, {ci.loc['MCC','ci97.5']:.3f}]", "Verified", "Small test set (42 positives), wide interval"],
@@ -587,7 +587,7 @@ def build_tracker():
         ["LO3: unsupervised validation (supporting)", "kmeans_k_selection / init / scaling / subsample CSVs; fig5", "Verified", "Supporting only; 'same-assignment share' is a simple added measure"],
         ["No causal claims", "Report §7.2, §8 wording", "Verified", "–"],
         ["Reproducibility record", "run_record.json; requirements.txt; output_hashes.sha256.txt", "Partial", "Re-run on one Linux machine only; not yet on the members' machines"],
-        ["Repository with README, no unexplained output", "README.md; run prints only the summary", "Partial", "Not yet pushed to a team git repository; commit hash missing"],
+        ["Repository with README, no unexplained output", "README.md; run prints only the summary", "Partial", "Pushed to github.com/gamilahasan17/cse383-data-mining-project (8677c60); members' own commits still pending"],
         ["Contribution log", "Ledger below", "Partial", "Commit links pending; members must confirm ownership"],
         ["AI-use disclosure", "Report §11", "Partial", "Verification rows must be completed and signed by the team"],
         ["Demo / individual defence", "Defence prep below", "Missing", "Happens in W14/W15"],
@@ -597,7 +597,7 @@ def build_tracker():
 
     d.add_heading("Contribution ledger", 1)
     para(d, "Ownership is per member: each member must be able to run, explain and modify the files listed under "
-            "their name. Commit links are added once the repository exists.", size=10)
+            "their name. Each member adds links to their own verification commits.", size=10)
     table(d, ["Member", "Owned task", "Commit / file / evidence", "What the member must be able to defend"], [
         [f"{MEMBERS[0][0]} ({MEMBERS[0][1]})", "M1 framing and provenance; data card; validity risk; representation "
          "and preprocessing; leakage firewall; decision-tree method and its interpretation",
@@ -637,8 +637,8 @@ def build_tracker():
 
     d.add_heading("Gap and leakage audit", 1)
     table(d, ["Area", "Finding", "Risk to grade", "Action"], [
-        ["Missing input", "No team git repository or commit hashes yet", "High (deliverable 1, contribution log)",
-         "Create the repo, commit with each member's own account, and add hashes to the report and ledger"],
+        ["Missing input", "Repository exists (initial AI-authored commit 8677c60); no member commits yet", "High (contribution log)",
+         "Each member clones, re-runs and commits their own verification from their own GitHub account; add the hashes to the ledger"],
         ["Missing input", "Team ID not provided", "Low", "Fill on the cover table and tracker"],
         ["Unverified", "Members have not yet re-run the pipeline on their own machines", "High (final submission gate)",
          "Each member runs the 3 commands in the README and compares output_hashes.sha256.txt"],
