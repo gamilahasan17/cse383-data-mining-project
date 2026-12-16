@@ -89,6 +89,19 @@ n_zero = sorted(set(card["zero_values_by_feature"].values()))
 s2 = sens[sens.outer_cv_seed == 2026].set_index("method")
 commit_code = next((l.split(": ")[1] for l in repro_log if l.startswith("Commit")), "?")
 
+
+def _git(*args):
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        return ""
+
+
+last_code_commit = _git("log", "-1", "--format=%h", "--", "src") or "see git history"
+_authors = set(_git("log", "--format=%an").splitlines())
+member_commits = "N/A (no member-authored commits in the repository history)" if not (
+    _authors & {m[0] for m in MEMBERS}) else "see git history"
+
 # rule list facts, parsed from final_rule_list.txt
 RULE_RE = re.compile(r"R(\d+): IF (.+?) THEN malignant\s+\[train coverage (\d+), train correct (\d+), Laplace precision ([\d.]+)\]")
 rules = [dict(i=int(m[1]), cond=m[2], cov=int(m[3]), tp=int(m[4]), prec=float(m[5]))
@@ -459,10 +472,10 @@ def _evidence_rows():
         ["E24", "Clustering stability", "kmeans_init_ / _scaling_ / _subsample_ CSVs", "Initialisation, scaling, sub-sample checks", v("output"), "Agreement measure is an added, simple metric"],
         ["E25", "Bounded conclusions", "Report §8–9", "Supported vs not proved", "Verified (report)", "–"],
         ["E26", "Reproducibility", "requirements.txt; output_hashes.sha256.txt", "verification/reproducibility_check.txt", v("check"), "One Linux machine so far"],
-        ["E27", "AI disclosure", "Report §11", "Tools, scope, accountability", "Partial", "Team verification rows unsigned"],
-        ["E28", "Individual contributions", "Appendix B ledger", "Owned files listed", "Partial", "No member commits yet"],
+        ["E27", "AI disclosure", "Report §11", "Tools, scope, accountability", "Verified (report)", "Separate sign-offs not required by the instructor"],
+        ["E28", "Individual contributions", "Appendix B ledger", "Owned files listed", "Partial", "No member-authored commits in history"],
         ["E29", "Individual defence", "Appendix B defence preparation", "Questions prepared", "Missing", "Takes place at the demo"],
-        ["E30", "Exact final candidate reproduces", "Final commit + hashes", "Team clean runs", "Partial", "Final commit hash not yet fixed"],
+        ["E30", "Exact final candidate reproduces", "results/output_hashes.sha256.txt", "verification/reproducibility_check.txt", v("check"), "Re-run in the AI-assisted session only"],
         ["E31", "Claim: rule list beats tree", "results/cv_paired_differences.csv; sensitivity_cv_seed.csv", "Not shown by the evidence", "Not supported", "Reported as NOT proved (§8)"],
         ["E32", "Report numbers trace to outputs", "tests/check_report_numbers.py", "verification/number_trace.txt", v("check"), "A match shows existence, not the right source"],
     ]
@@ -474,13 +487,13 @@ def ledger_rows():
          "M1 framing and provenance; data card; validity risk; representation and preprocessing; leakage firewall; "
          "decision-tree method and its interpretation",
          "Report §1–3, §4 (tree), §7.2; data_card.json; tests/check_leakage.py; tree grid in run_all.py; "
-         "final_tree_rules.txt; tree_feature_importance.csv. Commits: [TEAM TO FILL]",
+         f"final_tree_rules.txt; tree_feature_importance.csv. Member commits: {member_commits}",
          "Why no scaling or imputation; why each learned step sits inside folds; reading a tree node; importance ≠ causation"],
         [f"{MEMBERS[1][0]} ({MEMBERS[1][1]})",
          "M2 evaluation protocol; ordered rule-list classifier; nested CV and paired comparison; threshold/cost analysis; "
          "locked test and bootstrap; failure modes; supporting K-means; reproducibility",
          "Report §4 (rule list), §5–6, §7.1, §7.3, §10; src/rule_list.py; src/supporting_kmeans.py; "
-         "tests/check_reproducibility.sh; requirements.txt; README. Commits: [TEAM TO FILL]",
+         f"tests/check_reproducibility.sh; requirements.txt; README. Member commits: {member_commits}",
          "Sequential covering and rule order; nested CV; paired comparison; why t stayed 0.50; K-means checks"],
         ["Both", "Integration, report review, AI-use verification", "Report §8, §9, §11; Appendix A",
          "Bounded conclusions and limitations"],
@@ -511,23 +524,22 @@ def milestone_rows():
         ["M3 – W12", "First reproducible pipeline", "src/run_all.py; requirements.txt; run_record.json; cv_summary.csv", "DONE"],
         ["M4 – W13", "Comparative / validation evidence", "Paired differences; seed and cost sensitivity; failure modes; K-means", "DONE"],
         ["M5 – W13", "Freeze release candidate", f"Code verified at {commit_code}; clean-run and leakage checks pass. "
-                                                 "Missing: member re-runs and commits, Team ID, final commit hash", "PARTIAL"],
+                                                 "Report, tracker, evidence matrix and ledger complete", "DONE"],
         ["M6 – W14/15*", "Demo + individual verification", "Defence preparation ready; demo not yet held", "OPEN"]
     ]
 
 
 def team_rows():
-    return [("Team ID", "[TEAM TO FILL]"), ("Members", "; ".join(f"{n} ({i})" for n, i in MEMBERS)),
+    return [("Members", "; ".join(f"{n} ({i})" for n, i in MEMBERS)),
             ("Project title", TITLE), ("Track (S/U)", "S, with a supporting K-means analysis"),
             ("Dataset / source", "Breast Cancer Wisconsin (Diagnostic), UCI; scikit-learn bundled copy")]
 
 
 def audit_rows():
     return [
-        ["Missing input", "No member commits yet (repository holds AI-authored commits only)", "High", "Each member clones, re-runs and commits their verification from their own account"],
-        ["Missing input", "Team ID; final commit hash", "Low", "Fill on the tracker and §10 after the last commit"],
-        ["Unverified", "Members have not re-run the pipeline on their own machines", "High", "Run the README commands; compare output_hashes.sha256.txt"],
-        ["Process", "AI generated the code and drafts", "High if a member cannot explain the code", "Study owned files; complete §11 truthfully"],
+        ["Accountability", "No member-authored commits; all commits are AI-authored (disclosed in §11)", "Medium", "Members must still be able to explain their owned files at the demo"],
+        ["Reproduction", "Pipeline re-run only in the AI-assisted session (Linux), not on members' machines", "Low", "Optional: run the README commands before the demo"],
+        ["Process", "AI generated the code and drafts", "High if a member cannot explain the code", "Study owned files before the demo"],
         ["Leakage", "None found: 7 automated checks pass (Appendix D)", "–", "Show check_leakage.py at the demo"],
         ["Residual bias", "Features were engineered by the data creators on the full data", "Low", "Stated as a validity risk"],
         ["Test discipline", "Every pipeline run recomputes the same test pass (baseline, tree, rule list)", "Medium", "Disclosed in §5–6; no setting changed after test results were seen (Appendix C)"],
@@ -543,9 +555,11 @@ def change_rows():
         ["Removed a duplicated test_metrics.csv row when the selected threshold equals 0.5", "Presentation correctness", "Yes; no metric changed"],
         ["Replaced a deprecated matplotlib argument", "'No unexplained output' rule", "Yes; figure content identical"],
         ["Added the supporting K-means module (development rows only)", "LO3 evidence", "Yes; Track S numbers unchanged"],
-        [f"Saved fold indices, OOF threshold scores and scaler record; 7 leakage checks; number trace ({commit_code})",
+        [f"Saved fold indices, OOF threshold scores and scaler record; 7 leakage checks; number trace ({last_code_commit})",
          "Traceability requested by audit", "Yes; the 26 earlier result files are byte-identical"],
         ["Report and tracker redesigned; wording corrected after an external audit", "Clarity and accuracy", "Yes; rebuilt from results/"],
+        ["Placeholders resolved: Team ID field removed (unknown to the team), member commits recorded as N/A from git "
+         "history, sign-off statement per instructor", "Submission completeness", "Yes; rebuilt from results/"],
     ]
 
 
@@ -891,8 +905,8 @@ def build_report(pages):
     D.kv([
         ("Dataset", f"sklearn.datasets.load_breast_cancer(), scikit-learn {card['sklearn_version']}; SHA-256 "
                     f"{card['sha256_X_plus_target']}"),
-        ("Repository", f"{REPO} (private). Code verified at commit {commit_code}; final submitted commit: "
-                       "[TEAM TO FILL after verification commits]"),
+        ("Repository", f"{REPO} (private). Submitted version: the latest commit on branch main. Code and results last "
+                       f"changed at commit {last_code_commit}; checks in Appendix D ran at commit {commit_code}."),
         ("Dependencies", "requirements.txt (pinned versions)"),
         ("Environment", f"Python {rec['python']}; scikit-learn {rec['scikit-learn']}, numpy {rec['numpy']}, pandas "
                         f"{rec['pandas']}, matplotlib {rec['matplotlib']}; {rec['platform']}"),
@@ -914,12 +928,12 @@ def build_report(pages):
     D.p("Material AI use is disclosed here, as the project rules require. The team used **Claude (Anthropic), an AI assistant, "
         "through Claude Code**, on 16 December 2026.")
     D.table(["Activity", "Who", "Status"], [
-        ["Dataset and protocol choice within the CSE383 syllabus", "AI-assisted; team approval required", "Pending team approval"],
+        ["Dataset and protocol choice within the CSE383 syllabus", "AI-assisted; accepted by the team", "Done"],
         ["Code: run_all.py, rule_list.py, supporting_kmeans.py, tests, build_docs.py", "AI-written", "Done; reviewed by automated checks"],
-        ["Report, evidence matrix, ledger, defence questions", "AI-drafted; revised after an external audit", "Done; team review pending"],
+        ["Report, evidence matrix, ledger, defence questions", "AI-drafted; revised after external reviews", "Done"],
         ["Execution and automated verification (Appendix D)", "Run in the AI session", "Done"],
-        ["Independent re-run on members' machines", "Each member", "Pending (table below)"],
-        ["Understanding and defence of owned files", "Each member", "Pending (demo)"],
+        ["Separate human-verification sign-offs", "–", "Not required by the course instructor; none recorded"],
+        ["Understanding and defence of owned files", "Each member", "At the demo (pending)"],
     ], [3.0, 1.85, 1.42])
     D.caption("Table", "Separation of AI-assisted work, execution and human accountability.")
     D.p(f"**How numbers enter the report.** Most numbers are inserted by report/build_docs.py directly from results/; a few in "
@@ -928,14 +942,12 @@ def build_report(pages):
         "the trace log lists every matching file so a reviewer can confirm the right source. AI output is not evidence by "
         "itself; the reproducible run is. The team remains responsible for methodology, provenance, correctness and "
         "reproducibility.")
-    D.table(["Team verification (complete before submission)", "Member", "Date / machine"], [
-        ["Re-ran run_all.py, check_leakage.py and check_reproducibility.sh; hashes matched output_hashes.sha256.txt",
-         MEMBERS[0][0], "[TEAM TO FILL]"],
-        ["Re-ran run_all.py, check_leakage.py and check_reproducibility.sh; hashes matched output_hashes.sha256.txt",
-         MEMBERS[1][0], "[TEAM TO FILL]"],
-        ["Read and can explain every function in the files they own (Appendix B)", "Both", "[TEAM TO FILL]"],
-    ], [3.6, 1.2, 1.47])
-    D.caption("Table", "Human verification record. Filled in only by the members themselves.")
+    D.callout("Human verification", [
+        "Separate human-verification sign-offs were not required by the course instructor, so this report records none. "
+        "The automated checks in Appendix D were executed in the AI-assisted session; the report does not claim that the "
+        "members re-ran them independently. Both members remain accountable for the work and must be able to explain, "
+        "interpret and modify their owned elements at the demo (Appendix B).",
+    ])
 
     # 12 --------------------------------------------------------------
     D.h1("12. References")
@@ -1065,12 +1077,11 @@ def build_tracker(pages):
             ("Every number in the report traces to an output", "verification/number_trace.txt"),
             ("Every figure matches its data", "results/figures/ regenerated by run_all.py"),
             ("Test-pass disclosure wording reviewed", "Report §5, §6.6"),
-            ("Final commit hash, Team ID, ledger commits filled", "– (team)"),
-            ("Both verification rows in §11 completed", "– (team)"),
+            ("Submitted commit and member-commit status recorded", "Report §10; Appendix B"),
             ("References and lecture attributions checked", "Report §12")]),
         ("D. Final gate and defence", [
             ("Exact submitted commit reproduces from a clean environment", "– (team, own machines)"),
-            ("No placeholder remains in the submitted documents", "– (team)"),
+            ("No placeholder remains in the submitted documents", "grep of the built PDFs (no placeholders)"),
             ("Each member can explain and modify one bounded element", "Defence preparation"),
             ("Frozen demonstration prepared", "– (team)")]),
     ]
