@@ -435,8 +435,9 @@ def _row_flags(row, header=False):
 
 # ======================================================================= shared content
 def brk(s):
-    """Zero-width break hints after '/' and '_' so long file names wrap cleanly in narrow columns."""
-    return s.replace("/", "/\u200b").replace("_", "_\u200b")
+    """Break hints only after '/', so a file name is never split; the Artifact column is sized
+    so that the longest file name fits on one line."""
+    return s.replace("/", "/\u200b")
 
 
 def evidence_rows():
@@ -469,7 +470,7 @@ def _evidence_rows():
         ["E21", "K-means representation and scaling", "src/supporting_kmeans.py; kmeans_scaler_fit_record.csv", "Leakage check 7", v("check"), "Supporting analysis only"],
         ["E22", "K selection, internal validation", "results/kmeans_k_selection.csv", "SSE + average Silhouette, K = 2–6", v("output"), "–"],
         ["E23", "Cluster sizes", "results/kmeans_k_selection.csv", "Sizes for every K", v("output"), "–"],
-        ["E24", "Clustering stability", "kmeans_init_ / _scaling_ / _subsample_ CSVs", "Initialisation, scaling, sub-sample checks", v("output"), "Agreement measure is an added, simple metric"],
+        ["E24", "Clustering stability", "results/kmeans_init_sensitivity.csv; kmeans_scaling_sensitivity.csv; kmeans_subsample_sensitivity.csv", "Initialisation, scaling, sub-sample checks", v("output"), "Agreement measure is an added, simple metric"],
         ["E25", "Bounded conclusions", "Report §8–9", "Supported vs not proved", "Verified (report)", "–"],
         ["E26", "Reproducibility", "requirements.txt; output_hashes.sha256.txt", "verification/reproducibility_check.txt", v("check"), "One Linux machine so far"],
         ["E27", "AI disclosure", "Report §11", "Tools, scope, accountability", "Verified (report)", "Separate sign-offs not required by the instructor"],
@@ -555,11 +556,13 @@ def change_rows():
         ["Removed a duplicated test_metrics.csv row when the selected threshold equals 0.5", "Presentation correctness", "Yes; no metric changed"],
         ["Replaced a deprecated matplotlib argument", "'No unexplained output' rule", "Yes; figure content identical"],
         ["Added the supporting K-means module (development rows only)", "LO3 evidence", "Yes; Track S numbers unchanged"],
-        [f"Saved fold indices, OOF threshold scores and scaler record; 7 leakage checks; number trace ({last_code_commit})",
+        ["Saved fold indices, OOF threshold scores and scaler record; 7 leakage checks; number trace (1f17297)",
          "Traceability requested by audit", "Yes; the 26 earlier result files are byte-identical"],
         ["Report and tracker redesigned; wording corrected after an external audit", "Clarity and accuracy", "Yes; rebuilt from results/"],
         ["Placeholders resolved: Team ID field removed (unknown to the team), member commits recorded as N/A from git "
          "history, sign-off statement per instructor", "Submission completeness", "Yes; rebuilt from results/"],
+        ["Figures 2 and 5 redrawn with larger text (tree labels shown at the root node); file names no longer split "
+         "across lines in Appendix A", "Legibility after external review", "Yes; all data outputs byte-identical, only 2 figure files changed"],
     ]
 
 
@@ -771,7 +774,7 @@ def build_report(pages):
     D.h2("6.4 Sensitivity to the cross-validation seed")
     D.table(["Outer-CV seed", "Method", "MCC", "Recall", "Specificity", "ROC AUC"],
             [[r.outer_cv_seed, short(r.method), r.MCC, r._4, r.Specificity, r._6] for r in sens.itertuples()],
-            [0.9, 1.3, 1.05, 1.05, 1.05, 0.92], size=8)
+            [0.9, 1.22, 1.03, 1.03, 1.03, 1.06], size=8)
     D.caption("Table", "The whole nested CV re-run with a different fold seed (results/sensitivity_cv_seed.csv).")
     D.p(f"With seed 2026 the ranking reverses (tree MCC {s2.loc[TREE,'MCC']}, rule list {s2.loc[RULES,'MCC']}), "
         "which confirms that the ordering of the two taught methods is within resampling noise.")
@@ -842,7 +845,7 @@ def build_report(pages):
     D.caption("Table", "Final ordered rule list (results/final_rule_list.txt). Coverage and precision are training figures "
                        "(Lecture 4): they do not establish future accuracy.")
     D.h2("7.2 Comparison tree and feature importance")
-    D.figure(FIG / "fig4_final_tree.png", "Decision tree refitted on development rows (results/final_tree_rules.txt).", 6.2)
+    D.figure(FIG / "fig4_final_tree.png", "Decision tree refitted on development rows (results/final_tree_rules.txt). Field labels shown at the root (gini, samples, value = [benign, malignant], class) apply to every node in the same order.", TEXT_W)
     D.p(f"The tree splits first on worst perimeter (Gini importance {imp.iloc[0].gini_importance:.2f}), while the rule list's "
         "first rule uses worst radius. The two are geometrically linked, so both models rely on the same size signal. "
         "Importance values describe how a fitted model uses its inputs when splitting; **they do not show that any "
@@ -974,14 +977,14 @@ def build_report(pages):
     D.p(f"'Verified' means confirmed in this repository by an automated check, a regenerated output file or code/report "
         f"inspection, at code commit {commit_code}. Every row still needs the team's own confirmation before submission.", size=9.5)
     D.table(["ID", "Requirement / claim", "Artifact (repository path)", "Verification evidence", "Status", "Residual risk"],
-            evidence_rows(), [0.4, 1.3, 1.45, 1.27, 0.78, 1.07], size=7.5, status_col=4)
+            evidence_rows(), [0.38, 1.12, 1.85, 1.2, 0.7, 1.02], size=7.5, status_col=4)
     D.caption("Table", "Claim-to-evidence matrix (same content as the tracker).")
 
     D.h1("Appendix B. Contribution ledger and defence preparation")
     D.table(["Member", "Owned task", "Files / evidence", "Must be able to defend"], ledger_rows(),
             [1.1, 1.75, 1.92, 1.5], size=8, bold_first=True)
     D.caption("Table", "Contribution ledger. Ownership is individual: each member must be able to run, explain and modify their files.")
-    D.table(["Member", "Type (CLO)", "Question", "Answer pointers"], defence_rows(), [0.95, 0.95, 2.17, 2.2], size=7.5)
+    D.table(["Member", "Type (CLO)", "Question", "Answer pointers"], defence_rows(), [0.9, 1.15, 2.07, 2.15], size=7.5)
     D.caption("Table", "Defence preparation (explain · interpret · modify). CLOs as in the project brief: LO1 preprocessing/"
                        "representation, LO2 classifier evaluation, LO3 unsupervised performance, LO4 field problem.")
 
@@ -1038,7 +1041,7 @@ def build_tracker(pages):
     D.p(f"'Verified' = confirmed in the repository by an automated check, regenerated output or inspection at code commit "
         f"{commit_code}. Every row still needs the team's own confirmation.", size=9.5)
     D.table(["ID", "Requirement / claim", "Artifact (repository path)", "Verification evidence", "Status", "Residual risk"],
-            evidence_rows(), [0.4, 1.3, 1.45, 1.27, 0.78, 1.07], size=7.5, status_col=4)
+            evidence_rows(), [0.38, 1.12, 1.85, 1.2, 0.7, 1.02], size=7.5, status_col=4)
     D.caption("Table", "Claim-to-evidence matrix.")
 
     D.h1("Contribution ledger")
@@ -1047,7 +1050,7 @@ def build_tracker(pages):
     D.caption("Table", "Contribution ledger. Commit links are added by each member from their own account.")
 
     D.h1("Defence preparation")
-    D.table(["Member", "Type (CLO)", "Question", "Answer pointers"], defence_rows(), [0.95, 0.95, 2.17, 2.2], size=7.5)
+    D.table(["Member", "Type (CLO)", "Question", "Answer pointers"], defence_rows(), [0.9, 1.15, 2.07, 2.15], size=7.5)
     D.caption("Table", "Explain · interpret · modify questions per member.")
 
     D.h1("Gap and leakage audit")

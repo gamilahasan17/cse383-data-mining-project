@@ -315,7 +315,7 @@ def main():
         ax.plot(tdf.threshold, tdf[f"cost_FN{int(r)}_FP1"], label=f"cost FN:FP = {int(r)}:1")
     ax.axvline(thr, ls="--", c="k", lw=1, label=f"chosen t = {thr:.2f} (5:1)")
     ax.set_xlabel(f"Threshold on {final_name} score (out-of-fold, development only)")
-    ax.set_ylabel("Total cost units"); ax.legend(fontsize=8); ax.grid(alpha=.3)
+    ax.set_ylabel("Total cost units"); ax.legend(fontsize=10, framealpha=1); ax.grid(alpha=.3)
     ax.set_title("Threshold selection on development evidence")
     fig.tight_layout(); fig.savefig(FIG / "fig2_threshold_cost_dev.png", dpi=200); plt.close(fig)
 
@@ -330,9 +330,9 @@ def main():
     ax.set_title(f"Locked test, t = {thr:.2f}")
     fig.tight_layout(); fig.savefig(FIG / "fig3_test_confusion.png", dpi=200); plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(11, 5.5))
+    fig, ax = plt.subplots(figsize=(9, 5.6))
     plot_tree(tree, feature_names=feat, class_names=["benign", "malignant"], filled=True,
-              impurity=True, proportion=False, fontsize=7, ax=ax)
+              impurity=True, proportion=False, fontsize=9, label="root", ax=ax)
     fig.tight_layout(); fig.savefig(FIG / "fig4_final_tree.png", dpi=200); plt.close(fig)
 
     # ------------------------------- supporting K-means (development rows only)
