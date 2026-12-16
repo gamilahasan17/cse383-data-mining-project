@@ -479,7 +479,7 @@ def _evidence_rows():
         ["E24", "Clustering stability", "results/kmeans_init_sensitivity.csv; kmeans_scaling_sensitivity.csv; kmeans_subsample_sensitivity.csv", "Initialisation, scaling, sub-sample checks", v("output"), "Agreement measure is an added, simple metric"],
         ["E25", "Bounded conclusions", "Report §8–9", "Supported vs not proved", "Verified (report)", "–"],
         ["E26", "Reproducibility", "requirements.txt; output_hashes.sha256.txt", "verification/reproducibility_check.txt", v("check"), "One Linux machine so far"],
-        ["E27", "AI disclosure", "Report §11", "Tools, scope, accountability", "Verified (report)", "Separate sign-offs not required by the instructor"],
+        ["E27", "AI disclosure", "Report §11", "Tools, scope, accountability", "Verified (report)", "AI-use level confirmed with the instructor; separate sign-offs not required"],
         ["E28", "Individual contributions", "Appendix B ledger", "Owned files listed", "Partial", "No member-authored commits in history"],
         ["E29", "Individual defence", "Appendix B defence preparation", "Questions prepared", "Missing", "Takes place at the demo"],
         ["E30", "Exact final candidate reproduces", "results/output_hashes.sha256.txt", "verification/reproducibility_check.txt", v("check"), "Re-run in the AI-assisted session only"],
@@ -502,8 +502,11 @@ def ledger_rows():
          "Report §4 (rule list), §5–6, §7.1, §7.3, §10; src/rule_list.py; src/supporting_kmeans.py; "
          f"tests/check_reproducibility.sh; requirements.txt; README. Member commits: {member_commits}",
          "Sequential covering and rule order; nested CV; paired comparison; why t stayed 0.50; K-means checks"],
-        ["Both", "Integration, report review, AI-use verification", "Report §8, §9, §11; Appendix A",
-         "Bounded conclusions and limitations"],
+        ["Both", "Dataset choice (before the AI-assisted session); supplied the course brief, tracker, template and "
+         "lectures; obtained two external reviews of the drafts and directed the resulting fixes; cleared the level of AI "
+         "use with the course instructor; final submission decisions (team details, date, sign-off statement); "
+         "integration and report review", "Report §11; change control (Appendix C); Appendix A",
+         "Why this dataset; bounded conclusions and limitations; what the AI did and what the team decided"],
     ]
 
 
@@ -544,7 +547,7 @@ def team_rows():
 
 def audit_rows():
     return [
-        ["Accountability", "No member-authored commits; all commits are AI-authored (disclosed in §11)", "Medium", "Members must still be able to explain their owned files at the demo"],
+        ["Accountability", "No member-authored commits; all commits are AI-authored with the instructor's approval (disclosed in §11)", "Medium", "Members must still be able to explain their owned files at the demo"],
         ["Reproduction", "Pipeline re-run only in the AI-assisted session (Linux), not on members' machines", "Low", "Optional: run the README commands before the demo"],
         ["Process", "AI generated the code and drafts", "High if a member cannot explain the code", "Study owned files before the demo"],
         ["Leakage", "None found: 7 automated checks pass (Appendix D)", "–", "Show check_leakage.py at the demo"],
@@ -935,12 +938,17 @@ def build_report(pages):
     # 11 --------------------------------------------------------------
     D.h1("11. AI use and accountability")
     D.p("Material AI use is disclosed here, as the project rules require. The team used **Claude (Anthropic), an AI assistant, "
-        "through Claude Code**, on 16 December 2026.")
+        "through Claude Code**, on 16 December 2026. The team confirmed with the course instructor that this level of AI "
+        "use is acceptable for the project.")
     D.table(["Activity", "Who", "Status"], [
         ["Dataset choice (Breast Cancer Wisconsin, Diagnostic)", "Team, before the AI-assisted session", "Done"],
+        ["Course materials supplied (brief, tracker, template, lectures) and scope set", "Team", "Done"],
+        ["Approval of the level of AI use", "Team, with the course instructor", "Confirmed"],
         ["Track and evaluation protocol within the CSE383 syllabus", "AI-assisted; accepted by the team", "Done"],
         ["Code: run_all.py, rule_list.py, supporting_kmeans.py, tests, build_docs.py", "AI-written", "Done; reviewed by automated checks"],
-        ["Report, evidence matrix, ledger, defence questions", "AI-drafted; revised after external reviews", "Done"],
+        ["Report, evidence matrix, ledger, defence questions", "AI-drafted", "Done"],
+        ["Two external reviews of the drafts; fixes requested", "Team", "Done; fixes in change control"],
+        ["Submission decisions: team details, cover date, sign-off statement", "Team", "Done"],
         ["Execution and automated verification (Appendix D)", "Run in the AI session", "Done"],
         ["Separate human-verification sign-offs", "–", "Not required by the course instructor; none recorded"],
         ["Understanding and defence of owned files", "Each member", "At the demo (pending)"],
