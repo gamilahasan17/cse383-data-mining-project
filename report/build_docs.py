@@ -421,7 +421,16 @@ def _row_flags(row, header=False):
 
 
 # ======================================================================= shared content
+def brk(s):
+    """Zero-width break hints after '/' and '_' so long file names wrap cleanly in narrow columns."""
+    return s.replace("/", "/\u200b").replace("_", "_\u200b")
+
+
 def evidence_rows():
+    return [[r[0], r[1], brk(r[2]), brk(r[3])] + r[4:] for r in _evidence_rows()]
+
+
+def _evidence_rows():
     v = lambda s: f"Verified ({s})"
     return [
         ["E01", "Dataset provenance", "results/data_card.json; report §2.1", "SHA-256 of loaded arrays recorded", v("output"), "Bundled copy not byte-compared with the UCI file"],
@@ -437,7 +446,7 @@ def evidence_rows():
         ["E11", "Nested hyperparameter selection", "results/cv_selected_hyperparams.csv", "Leakage check 4", v("check"), "–"],
         ["E12", "Imbalance-aware evaluation", "results/cv_summary.csv", "MCC primary; recall, balanced accuracy", v("output"), "–"],
         ["E13", "Fold variability", "results/cv_fold_metrics.csv", "Mean ± SD over 50 folds", v("output"), "Folds not independent"],
-        ["E14", "Paired model comparison", "results/cv_paired_differences.csv", f"ΔMCC (tree − rule list) {pdiff.mean_diff_MCC:+.4f}", v("output"), "–"],
+        ["E14", "Paired model comparison", "results/cv_paired_differences.csv", f"Rule list ahead by only {abs(pdiff.mean_diff_MCC):.4f} MCC", v("output"), "–"],
         ["E15", "Hyperparameter stability", "results/cv_selected_hyperparams.csv", "Selection frequency table", v("output"), "–"],
         ["E16", "Seed sensitivity", "results/sensitivity_cv_seed.csv", "Ranking flips with seed 2026", v("output"), "–"],
         ["E17", "Threshold discipline", "results/threshold_oof_scores.csv; threshold_curve_dev_oof.csv", "Leakage check 6", v("check"), "Threshold changed no decision"],
@@ -495,6 +504,24 @@ def defence_rows():
     ]
 
 
+def milestone_rows():
+    return [
+        ["M1 – W12", "Freeze task and data authority", "Report §1–2; data_card.json; validity risk; roles in the ledger", "DONE"],
+        ["M2 – W12", "Freeze evaluation protocol", "README protocol; report §3, §5; tests/check_leakage.py", "DONE"],
+        ["M3 – W12", "First reproducible pipeline", "src/run_all.py; requirements.txt; run_record.json; cv_summary.csv", "DONE"],
+        ["M4 – W13", "Comparative / validation evidence", "Paired differences; seed and cost sensitivity; failure modes; K-means", "DONE"],
+        ["M5 – W13", "Freeze release candidate", f"Code verified at {commit_code}; clean-run and leakage checks pass. "
+                                                 "Missing: member re-runs and commits, Team ID, final commit hash", "PARTIAL"],
+        ["M6 – W14/15*", "Demo + individual verification", "Defence preparation ready; demo not yet held", "OPEN"]
+    ]
+
+
+def team_rows():
+    return [("Team ID", "[TEAM TO FILL]"), ("Members", "; ".join(f"{n} ({i})" for n, i in MEMBERS)),
+            ("Project title", TITLE), ("Track (S/U)", "S, with a supporting K-means analysis"),
+            ("Dataset / source", "Breast Cancer Wisconsin (Diagnostic), UCI; scikit-learn bundled copy")]
+
+
 def audit_rows():
     return [
         ["Missing input", "No member commits yet (repository holds AI-authored commits only)", "High", "Each member clones, re-runs and commits their verification from their own account"],
@@ -535,6 +562,7 @@ REPORT_TOC = [
     (1, "10. Reproducibility record"), (1, "11. AI use and accountability"), (1, "12. References"),
     (1, "Appendix A. Claim-to-evidence matrix"), (1, "Appendix B. Contribution ledger and defence preparation"),
     (1, "Appendix C. Gap and leakage audit; change control"), (1, "Appendix D. Verification outputs"),
+    (1, "Appendix E. Team identification and milestones"),
 ]
 
 
@@ -952,6 +980,7 @@ def build_report(pages):
     D.caption("Table", "Change control. All changes were made after test results had first been seen; none altered the method, "
                        "grid, split, seed or threshold.")
 
+    D.page_break()
     D.h1("Appendix D. Verification outputs")
     D.p("Verbatim outputs of the automated checks (files in verification/).", size=9.5)
     D.p("**tests/check_leakage.py**", size=9.5, after=2, keep=True)
@@ -960,6 +989,13 @@ def build_report(pages):
     D.code(repro_log, size=7.5)
     D.p("**tests/check_report_numbers.py** (full per-value log in verification/number_trace.txt)", size=9.5, after=2, keep=True)
     D.code([trace_head], size=7.5)
+
+    D.h1("Appendix E. Team identification and milestones")
+    D.kv(team_rows(), size=9.5)
+    D.p("", after=4)
+    D.table(["Checkpoint", "Target", "Evidence produced", "Status"], milestone_rows(),
+            [0.95, 1.55, 3.0, 0.77], size=8.5, status_col=3, bold_first=True)
+    D.caption("Table", "Milestone status (same as the tracker). *The tracker lists M6 in W14; the brief puts the demo in W15.")
     return D
 
 
@@ -979,19 +1015,11 @@ def build_tracker(pages):
         italic=True, before=12, color=GREY)
 
     D.h1("Team identification")
-    D.kv([("Team ID", "[TEAM TO FILL]"), ("Project title", TITLE), ("Track (S/U)", "S, with a supporting K-means analysis"),
-          ("Dataset / source", "Breast Cancer Wisconsin (Diagnostic), UCI; scikit-learn bundled copy")], size=9.5)
+    D.kv(team_rows(), size=9.5)
     D.p("", after=4)
     D.h1("Milestones")
-    D.table(["Checkpoint", "Target", "Evidence produced", "Status"], [
-        ["M1 – W12", "Freeze task and data authority", "Report §1–2; data_card.json; validity risk; roles in the ledger", "DONE"],
-        ["M2 – W12", "Freeze evaluation protocol", "README protocol; report §3, §5; tests/check_leakage.py", "DONE"],
-        ["M3 – W12", "First reproducible pipeline", "src/run_all.py; requirements.txt; run_record.json; cv_summary.csv", "DONE"],
-        ["M4 – W13", "Comparative / validation evidence", "Paired differences; seed and cost sensitivity; failure modes; K-means", "DONE"],
-        ["M5 – W13", "Freeze release candidate", f"Code verified at {commit_code}; clean-run and leakage checks pass. "
-                                                 "Missing: member re-runs and commits, Team ID, final commit hash", "PARTIAL"],
-        ["M6 – W14/15*", "Demo + individual verification", "Defence preparation ready; demo not yet held", "OPEN"],
-    ], [0.95, 1.55, 3.0, 0.77], size=8.5, status_col=3, bold_first=True)
+    D.table(["Checkpoint", "Target", "Evidence produced", "Status"], milestone_rows(),
+            [0.95, 1.55, 3.0, 0.77], size=8.5, status_col=3, bold_first=True)
     D.caption("Table", "*The tracker lists M6 in W14; the project brief puts the demo in W15. Confirm with the TA.")
 
     D.h1("Claim-to-evidence matrix")
