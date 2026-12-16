@@ -1,0 +1,8 @@
+OK  1  development (455) and locked test (114) rows are disjoint; test rows match results/test_indices.txt
+OK  2  all 50 saved outer folds regenerate exactly, contain only development rows, and every development row is validated once per repeat
+OK  3  baseline, tree and rule list share identical fold IDs and validation sizes (paired comparison)
+OK  4  nested tuning: refitted tree root sees 364 outer-training rows (not 455); inner CV folds index only those rows
+OK  5  rule-list quantile cut points are computed inside fit() from the training rows only (and differ when other rows are added)
+OK  6  threshold was chosen on scores for development rows only, each scored by a model fitted without that row; saved scores regenerate exactly
+OK  7  K-means scaler saw 455 rows and its means equal the development means (not the full-data means)
+ALL 7 LEAKAGE CHECKS PASSED

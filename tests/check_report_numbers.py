@@ -37,8 +37,8 @@ def report_text(path):
     d = Document(path)
     parts = []
     for p in d.paragraphs:
-        if p.style.name.startswith("Heading"):
-            continue
+        if p.style.name.startswith("Heading") or re.search(r"\t\d*$", p.text):
+            continue  # headings and contents-page entries (text, tab, page number)
         parts.append(p.text)
     for t in d.tables:
         for row in t.rows:

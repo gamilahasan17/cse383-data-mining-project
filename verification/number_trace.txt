@@ -1,0 +1,143 @@
+Number trace for CSE383_Project_Technical_Report.docx: 142 distinct decimal/percentage values; 131 traced to results/, 11 protocol constants, 0 untraced
+   -0.0057  traced    results/cv_paired_differences.csv
+     0.000  traced    results/cv_fold_metrics.csv; results/cv_outer_folds_validation_rows.csv; results/cv_paired_differences.csv; results/cv_selected_hyperparams.csv; results/cv_summary.csv; results/data_card.json; results/final_rule_list.txt; results/final_tree_rules.txt; results/kmeans_init_sensitivity.csv; results/kmeans_posthoc_label_crosstab.csv; results/kmeans_subsample_sensitivity.csv; results/output_hashes.sha256.txt; results/run_record.json; results/sensitivity_cv_seed.csv; results/test_bootstrap_ci.csv; results/test_metrics.csv; results/threshold_cost_sensitivity.csv; results/threshold_curve_dev_oof.csv; results/threshold_oof_scores.csv
+      0.00  CONSTANT  start of threshold grid (config THRESHOLDS)
+       0.0  traced    results/cv_fold_metrics.csv; results/cv_outer_folds_validation_rows.csv; results/cv_paired_differences.csv; results/cv_selected_hyperparams.csv; results/cv_summary.csv; results/data_card.json; results/final_rule_list.txt; results/final_tree_rules.txt; results/kmeans_init_sensitivity.csv; results/kmeans_posthoc_label_crosstab.csv; results/kmeans_scaler_fit_record.csv; results/kmeans_subsample_sensitivity.csv; results/kmeans_subsample_summary.csv; results/output_hashes.sha256.txt; results/run_record.json; results/sensitivity_cv_seed.csv; results/test_bootstrap_ci.csv; results/test_errors_final.csv; results/test_metrics.csv; results/threshold_cost_sensitivity.csv; results/threshold_curve_dev_oof.csv; results/threshold_oof_scores.csv; results/tree_feature_importance.csv
+    0.0057  traced    results/kmeans_scaler_fit_record.csv
+     0.006  traced    results/cv_fold_metrics.csv; results/kmeans_scaler_fit_record.csv; results/kmeans_subsample_summary.csv
+      0.01  CONSTANT  threshold grid step (config THRESHOLDS)
+    0.0233  traced    results/sensitivity_cv_seed.csv
+     0.024  CONSTANT  1 / 42 malignant test records, computed in build_docs.py
+    0.0266  traced    results/sensitivity_cv_seed.csv
+    0.0279  traced    results/sensitivity_cv_seed.csv
+    0.0285  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+    0.0299  traced    results/cv_summary.csv
+    0.0305  traced    results/cv_summary.csv
+    0.0325  traced    results/cv_fold_metrics.csv; results/cv_summary.csv; results/sensitivity_cv_seed.csv
+    0.0327  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+    0.0357  traced    results/cv_fold_metrics.csv; results/cv_summary.csv
+    0.0371  traced    results/cv_summary.csv
+    0.0381  traced    results/sensitivity_cv_seed.csv
+    0.0432  traced    results/cv_summary.csv
+    0.0456  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+    0.0483  traced    results/cv_summary.csv
+    0.0486  traced    results/sensitivity_cv_seed.csv
+    0.0501  traced    results/sensitivity_cv_seed.csv
+    0.0503  traced    results/cv_paired_differences.csv; results/cv_summary.csv; results/sensitivity_cv_seed.csv
+     0.052  traced    results/sensitivity_cv_seed.csv; results/test_bootstrap_ci.csv; results/test_metrics.csv
+    0.0542  traced    results/cv_fold_metrics.csv; results/sensitivity_cv_seed.csv
+    0.0561  traced    results/cv_paired_differences.csv; results/cv_summary.csv; results/sensitivity_cv_seed.csv
+    0.0568  traced    results/cv_paired_differences.csv
+    0.0612  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+    0.0654  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+      0.07  traced    results/cv_fold_metrics.csv; results/cv_summary.csv; results/final_rule_list.txt; results/kmeans_scaler_fit_record.csv; results/sensitivity_cv_seed.csv; results/test_errors_final.csv; results/test_metrics.csv; results/threshold_curve_dev_oof.csv; results/threshold_oof_scores.csv; results/tree_feature_importance.csv
+    0.0716  traced    results/test_errors_final.csv
+   0.07262  traced    results/test_errors_final.csv
+   0.07383  traced    results/final_rule_list.txt
+     0.080  traced    results/final_rule_list.txt; results/test_errors_final.csv; results/threshold_curve_dev_oof.csv
+   0.08235  traced    results/test_errors_final.csv
+   0.09722  traced    results/test_errors_final.csv
+      0.1%  CONSTANT  tolerance used in kmeans_init_sensitivity.csv column name
+    0.1035  traced    results/test_errors_final.csv
+    0.1359  traced    results/test_errors_final.csv
+     0.159  traced    results/kmeans_k_selection.csv; results/threshold_curve_dev_oof.csv
+     0.161  traced    results/cv_fold_metrics.csv; results/cv_paired_differences.csv; results/cv_summary.csv; results/kmeans_k_selection.csv; results/sensitivity_cv_seed.csv
+    0.1667  traced    results/cv_fold_metrics.csv; results/test_errors_final.csv
+     0.175  traced    results/cv_fold_metrics.csv; results/test_errors_final.csv
+    0.1775  traced    results/final_rule_list.txt
+    0.2433  traced    results/final_rule_list.txt
+     0.281  traced    results/kmeans_k_selection.csv
+     0.302  traced    results/kmeans_k_selection.csv
+     0.341  traced    results/kmeans_k_selection.csv; results/kmeans_scaling_sensitivity.csv; results/kmeans_subsample_sensitivity.csv
+     0.344  traced    results/kmeans_subsample_summary.csv
+    0.3596  traced    results/final_rule_list.txt
+      0.50  CONSTANT  decision threshold (config / tie-break target)
+       0.5  CONSTANT  decision threshold (config)
+      0.57  traced    results/threshold_curve_dev_oof.csv; results/threshold_oof_scores.csv
+     0.626  traced    results/cv_fold_metrics.csv; results/cv_summary.csv
+     0.707  traced    results/kmeans_scaling_sensitivity.csv
+     0.743  traced    results/test_bootstrap_ci.csv
+      0.76  traced    results/cv_fold_metrics.csv; results/final_rule_list.txt; results/threshold_curve_dev_oof.csv; results/tree_feature_importance.csv
+     0.805  traced    results/cv_fold_metrics.csv; results/test_bootstrap_ci.csv
+     0.830  traced    results/test_bootstrap_ci.csv; results/threshold_curve_dev_oof.csv
+    0.8387  traced    results/cv_fold_metrics.csv; results/cv_paired_differences.csv; results/cv_summary.csv; results/sensitivity_cv_seed.csv
+    0.8435  traced    results/sensitivity_cv_seed.csv
+    0.8444  traced    results/cv_paired_differences.csv; results/cv_summary.csv; results/sensitivity_cv_seed.csv
+     0.849  traced    results/cv_fold_metrics.csv; results/test_bootstrap_ci.csv; results/test_metrics.csv
+    0.8653  traced    results/sensitivity_cv_seed.csv
+    0.8659  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+     0.866  traced    results/cv_fold_metrics.csv; results/cv_summary.csv; results/sensitivity_cv_seed.csv
+     0.868  traced    results/cv_fold_metrics.csv; results/test_bootstrap_ci.csv; results/test_metrics.csv
+     0.886  traced    results/cv_fold_metrics.csv; results/test_bootstrap_ci.csv
+    0.8906  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+     0.891  traced    results/cv_fold_metrics.csv; results/cv_summary.csv; results/sensitivity_cv_seed.csv
+     0.895  traced    results/cv_fold_metrics.csv; results/kmeans_scaler_fit_record.csv; results/test_bootstrap_ci.csv
+    0.8967  traced    results/cv_summary.csv
+    0.8973  traced    results/cv_fold_metrics.csv; results/cv_summary.csv
+    0.9035  traced    results/sensitivity_cv_seed.csv
+     0.905  traced    results/test_bootstrap_ci.csv; results/test_metrics.csv
+    0.9069  traced    results/cv_summary.csv
+     0.909  traced    results/cv_fold_metrics.csv; results/final_rule_list.txt; results/test_errors_final.csv
+    0.9143  traced    results/cv_fold_metrics.csv; results/cv_summary.csv
+     0.917  traced    results/cv_fold_metrics.csv; results/cv_summary.csv; results/final_rule_list.txt; results/test_errors_final.csv; results/threshold_oof_scores.csv
+    0.9214  traced    results/sensitivity_cv_seed.csv
+    0.9227  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+     0.925  traced    results/cv_fold_metrics.csv; results/test_bootstrap_ci.csv; results/test_metrics.csv
+    0.9258  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+    0.9341  traced    results/cv_fold_metrics.csv; results/sensitivity_cv_seed.csv
+     0.936  traced    results/cv_fold_metrics.csv; results/cv_summary.csv
+    0.9386  traced    results/sensitivity_cv_seed.csv; results/test_metrics.csv
+     0.943  traced    results/cv_fold_metrics.csv; results/cv_paired_differences.csv; results/test_bootstrap_ci.csv
+    0.9435  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+     0.944  traced    results/cv_fold_metrics.csv; results/cv_paired_differences.csv; results/cv_summary.csv; results/sensitivity_cv_seed.csv; results/test_bootstrap_ci.csv; results/test_metrics.csv
+     0.948  traced    results/sensitivity_cv_seed.csv; results/test_bootstrap_ci.csv; results/test_metrics.csv
+     0.958  traced    results/cv_fold_metrics.csv; results/test_metrics.csv
+    0.9596  traced    results/sensitivity_cv_seed.csv
+    0.9628  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv
+     0.963  traced    results/cv_fold_metrics.csv; results/cv_summary.csv; results/sensitivity_cv_seed.csv; results/threshold_oof_scores.csv
+     0.964  traced    results/cv_fold_metrics.csv; results/cv_summary.csv; results/test_bootstrap_ci.csv; results/tree_feature_importance.csv
+     0.966  traced    results/cv_fold_metrics.csv; results/final_rule_list.txt; results/threshold_oof_scores.csv
+     0.972  traced    results/cv_summary.csv; results/sensitivity_cv_seed.csv; results/test_bootstrap_ci.csv; results/test_errors_final.csv; results/threshold_curve_dev_oof.csv
+     0.978  traced    results/cv_fold_metrics.csv; results/test_bootstrap_ci.csv
+     0.981  traced    results/cv_fold_metrics.csv; results/test_bootstrap_ci.csv
+     0.987  traced    results/kmeans_subsample_sensitivity.csv; results/test_bootstrap_ci.csv; results/threshold_oof_scores.csv
+     0.988  traced    results/kmeans_scaler_fit_record.csv; results/test_bootstrap_ci.csv
+     0.989  traced    results/final_rule_list.txt; results/threshold_curve_dev_oof.csv
+      1.00  CONSTANT  end of threshold grid (config THRESHOLDS)
+     1.000  traced    results/cv_fold_metrics.csv; results/cv_outer_folds_validation_rows.csv; results/cv_paired_differences.csv; results/cv_selected_hyperparams.csv; results/cv_summary.csv; results/data_card.json; results/final_rule_list.txt; results/final_tree_rules.txt; results/kmeans_init_sensitivity.csv; results/kmeans_posthoc_label_crosstab.csv; results/kmeans_subsample_sensitivity.csv; results/output_hashes.sha256.txt; results/run_record.json; results/sensitivity_cv_seed.csv; results/test_bootstrap_ci.csv; results/test_metrics.csv; results/threshold_cost_sensitivity.csv; results/threshold_curve_dev_oof.csv; results/threshold_oof_scores.csv
+       1.0  traced    results/cv_fold_metrics.csv; results/cv_outer_folds_validation_rows.csv; results/cv_paired_differences.csv; results/cv_selected_hyperparams.csv; results/cv_summary.csv; results/data_card.json; results/final_rule_list.txt; results/final_tree_rules.txt; results/kmeans_init_sensitivity.csv; results/kmeans_posthoc_label_crosstab.csv; results/kmeans_scaler_fit_record.csv; results/kmeans_subsample_sensitivity.csv; results/kmeans_subsample_summary.csv; results/output_hashes.sha256.txt; results/run_record.json; results/sensitivity_cv_seed.csv; results/test_bootstrap_ci.csv; results/test_errors_final.csv; results/test_metrics.csv; results/threshold_cost_sensitivity.csv; results/threshold_curve_dev_oof.csv; results/threshold_oof_scores.csv; results/tree_feature_importance.csv
+       10%  traced    results/cv_fold_metrics.csv; results/cv_outer_folds_validation_rows.csv; results/cv_selected_hyperparams.csv; results/cv_summary.csv; results/final_rule_list.txt; results/kmeans_init_sensitivity.csv; results/kmeans_scaler_fit_record.csv; results/kmeans_subsample_sensitivity.csv; results/output_hashes.sha256.txt; results/run_record.json; results/sensitivity_cv_seed.csv; results/test_bootstrap_ci.csv; results/test_errors_final.csv; results/test_indices.txt; results/test_metrics.csv; results/threshold_cost_sensitivity.csv; results/threshold_curve_dev_oof.csv; results/threshold_oof_scores.csv
+     10.31  traced    results/test_errors_final.csv
+     10.57  traced    results/test_errors_final.csv
+     13.36  traced    results/test_errors_final.csv
+     14.77  traced    results/test_errors_final.csv
+     14.99  traced    results/final_rule_list.txt
+     15.79  traced    results/test_errors_final.csv
+     15.92  traced    results/test_errors_final.csv
+     17.38  traced    results/test_errors_final.csv
+     17.84  traced    results/test_errors_final.csv
+     18.55  traced    results/test_errors_final.csv
+     19.85  traced    results/test_errors_final.csv
+       20%  CONSTANT  locked-test share (config TEST_SIZE)
+     20.06  traced    results/final_rule_list.txt
+      20.5  traced    results/test_errors_final.csv
+     21.43  traced    results/test_errors_final.csv
+     22.65  traced    results/test_errors_final.csv
+     23.39  traced    results/test_errors_final.csv
+     31.47  traced    results/test_errors_final.csv
+     31.71  traced    results/test_errors_final.csv
+     37.3%  traced    results/data_card.json
+     54.76  traced    results/final_rule_list.txt
+     62.7%  traced    results/data_card.json
+     72.1%  traced    results/kmeans_scaling_sensitivity.csv
+       80%  CONSTANT  sub-sample fraction (config) / development share
+     84.8%  traced    results/kmeans_scaling_sensitivity.csv
+       95%  CONSTANT  bootstrap interval level (config)
+     95.4%  traced    results/cv_fold_metrics.csv; results/cv_summary.csv; results/kmeans_subsample_sensitivity.csv; results/kmeans_subsample_summary.csv; results/sensitivity_cv_seed.csv
+     98.9%  traced    results/final_rule_list.txt; results/threshold_curve_dev_oof.csv
+      100%  CONSTANT  maximum same-assignment share (kmeans_subsample_sensitivity.csv max = 1.0)
+    6307.8  traced    results/kmeans_k_selection.csv
+    6719.6  traced    results/kmeans_k_selection.csv
+    7252.4  traced    results/kmeans_init_sensitivity.csv; results/kmeans_k_selection.csv
+    7955.3  traced    results/kmeans_k_selection.csv
+    9261.6  traced    results/kmeans_init_sensitivity.csv; results/kmeans_k_selection.csv

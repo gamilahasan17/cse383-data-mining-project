@@ -6,3 +6,4 @@ scipy==1.18.1
 matplotlib==3.11.2
 joblib==1.6.0
 threadpoolctl==3.8.0
+python-docx==1.2.0   # report building only (report/build_docs.py)

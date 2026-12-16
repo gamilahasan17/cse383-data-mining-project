@@ -1,0 +1,3 @@
+Reproducibility check: 2026-12-16T11:10Z | Python 3.13.18 | Linux x86_64
+Commit at start of check: 1f17297
+REPRODUCIBLE: 29 output files byte-identical across two clean runs

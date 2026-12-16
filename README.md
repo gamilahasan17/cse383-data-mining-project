@@ -13,7 +13,11 @@ python3 -m venv .venv          # Python 3.13 recorded
 .venv/bin/python src/run_all.py                          # regenerates everything in results/
 .venv/bin/python tests/check_leakage.py                  # leakage-firewall assertions
 PY=.venv/bin/python bash tests/check_reproducibility.sh  # two clean runs must give identical files
+# optional: rebuild the report/tracker (DOCX + PDF; PDF and page numbers need LibreOffice) and trace its numbers
+.venv/bin/python report/build_docs.py path/to/Assignment_Template_2.docx
+.venv/bin/python tests/check_report_numbers.py report/CSE383_Project_Technical_Report.docx
 ```
+On Windows use `.venv\Scripts\python` and run the `.sh` script in Git Bash. Check logs are written to `verification/`.
 No download is needed: the data ships inside scikit-learn (`sklearn.datasets.load_breast_cancer`).
 The SHA-256 of the loaded arrays is recorded in `results/data_card.json` so a changed copy is detectable.
 
@@ -23,7 +27,9 @@ The SHA-256 of the loaded arrays is recorded in `results/data_card.json` so a ch
 | `src/run_all.py` | Single entry point: data card, locked split, nested CV, threshold, final test, bootstrap, figures, run record |
 | `src/rule_list.py` | Ordered rule-list classifier (sequential covering, Lecture 4) written for this project |
 | `src/supporting_kmeans.py` | Supporting K-means study (Lectures 10–12), development rows only |
-| `tests/check_leakage.py` | Asserts test/development separation and fold-local rule cut points |
+| `tests/check_leakage.py` | 7 leakage-firewall checks against saved artefacts and fitted objects |
+| `tests/check_report_numbers.py` | Traces every decimal and percentage in the report back to `results/` |
+| `verification/` | Logs of the leakage, reproducibility and number-trace checks |
 | `tests/check_reproducibility.sh` | Clean-run rehearsal; writes `results/output_hashes.sha256.txt` |
 | `results/` | Every table and figure used in the report (CSV/TXT/JSON/PNG) |
 | `report/` | Technical report and milestone/evidence tracker (.docx) plus `build_docs.py` that fills them from `results/` |
@@ -36,7 +42,9 @@ The SHA-256 of the loaded arrays is recorded in `results/data_card.json` so a ch
 * Pre-declared selection rule: final method = highest mean development MCC.
 * Threshold: chosen on **out-of-fold development scores** to minimise cost with FN : FP = 5 : 1 (a stated assumption),
   ties broken toward 0.5. It is fixed before the test is touched.
-* The final model is refit on all development rows and evaluated **once** on the locked test set, with 2,000-resample bootstrap 95% intervals.
+* The final model is refit on all development rows and evaluated on the locked test set, with 2,000-resample bootstrap 95% intervals.
+  The same test pass also scores the baseline and the tree; those rows are disclosed for transparency and were never used for any choice.
+  Every run of `run_all.py` recomputes this identical pass; no setting was changed after test results were first seen.
 
 ## Final configuration (from `results/run_record.json`)
 Ordered rule list, `max_rules=5, max_conditions=2, n_cuts=9, min_coverage=5`, threshold 0.50.

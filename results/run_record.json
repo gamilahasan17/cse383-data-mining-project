@@ -27,5 +27,5 @@
   "supporting_kmeans_K": 2,
   "comparison_method": "Decision tree (CART, Gini)",
   "comparison_params": "{\"max_depth\": 3, \"min_samples_leaf\": 5}",
-  "runtime_seconds": 82.8
+  "runtime_seconds": 80.3
 }
