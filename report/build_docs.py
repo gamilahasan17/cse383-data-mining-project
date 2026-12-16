@@ -621,7 +621,7 @@ def build_report(pages):
     D = Doc("Technical Report  ·  Track S")
     D.toc_plan = REPORT_TOC
     D.cover("Course Project — Technical Report",
-            [("Project track", "Track S – supervised classification"), ("Repository", REPO + " (private); full contents in the submitted zip")])
+            [("Project track", "Track S – supervised classification"), ("Repository", REPO + " (public); same contents as the submitted zip")])
     D.contents(pages)
 
     D.h1("Executive summary")
@@ -942,7 +942,7 @@ def build_report(pages):
     D.kv([
         ("Dataset", f"sklearn.datasets.load_breast_cancer(), scikit-learn {card['sklearn_version']}; SHA-256 "
                     f"{card['sha256_X_plus_target']}"),
-        ("Repository", f"{REPO} (private); its full contents are in the submitted zip. Submitted version: the latest commit on branch main. Code and results last "
+        ("Repository", f"{REPO} (public); the submitted zip holds the same files. Submitted version: the latest commit on branch main. Code and results last "
                        f"changed at commit {last_code_commit}; checks in Appendix D ran at commit {commit_code}."),
         ("Dependencies", "requirements.txt (pinned versions)"),
         ("Environment", f"Python {rec['python']}; scikit-learn {rec['scikit-learn']}, numpy {rec['numpy']}, pandas "
@@ -1073,7 +1073,7 @@ def build_tracker(pages):
     D = Doc("Milestone & Evidence Tracker")
     D.toc_plan = TRACKER_TOC
     D.cover("Course Project — Milestone & Evidence Tracker",
-            [("Project track", "Track S – supervised classification"), ("Repository", REPO + " (private); full contents in the submitted zip")])
+            [("Project track", "Track S – supervised classification"), ("Repository", REPO + " (public); same contents as the submitted zip")])
     D.contents(pages)
     D.p(f"Team working document, updated at every checkpoint. Statuses reflect the evidence on 16 December 2026.", 9.5,
         italic=True, before=12, color=GREY)
